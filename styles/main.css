@@ -1,0 +1,255 @@
+
+/* Основные цвета приложения */
+
+:root {
+    --background: #11111e;
+    --sidebar: #191929;
+    --card: #222235;
+    --border: #39384e;
+    --accent: #9b7af5;
+    --accent-light: #c4afff;
+    --text: #f5f4fc;
+    --muted: #a5a3bc;
+    --green: #65dfa2;
+    --red: #f18b9e;
+}
+
+/* Общие настройки */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 4px;
+}
+
+/* Боковое меню */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 220px;
+    padding: 28px 16px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 12px;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    font-size: 46px;
+    color: var(--accent);
+}
+
+.logo h2 {
+    font-size: 23px;
+    line-height: 1.1;
+    color: var(--accent-light);
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.navigation a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 14px 18px;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.navigation a:hover {
+    background: #2c2945;
+    color: white;
+}
+
+.navigation a.active {
+    background: linear-gradient(
+        110deg, #7053b7, #393053
+    );
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Основная область */
+
+.main-content {
+    margin-left: 220px;
+    padding: 28px;
+    min-width: 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    font-size: 32px;
+    font-weight: 650;
+}
+
+.header p {
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+/* Сетка дашборда */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.05fr)
+        minmax(0, 1.2fr);
+    gap: 16px;
+    margin-bottom: 20px;
+    align-items: stretch;
+}
+
+.dashboard-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.dashboard-column > .widget {
+    flex: 1;
+}
+
+/* Нижние разделы */
+
+#history,
+#exercises,
+#nutrition {
+    margin-bottom: 20px;
+    scroll-margin-top: 20px;
+}
+
+/* Полоса прокрутки */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #46415d;
+    border-radius: 10px;
+}
+
+/* Адаптация под небольшие экраны */
+
+@media (max-width: 1200px) {
+    .sidebar {
+        width: 180px;
+    }
+
+    .main-content {
+        margin-left: 180px;
+        padding: 20px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #segments-column {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 760px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        padding: 16px;
+    }
+
+    .logo {
+        margin-bottom: 16px;
+    }
+
+    .navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    .header {
+        flex-wrap: wrap;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #segments-column {
+        grid-column: auto;
+    }
+}

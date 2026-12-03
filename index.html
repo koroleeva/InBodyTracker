@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InBody Tracker</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+
+    <!-- Боковое меню -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>∿</span>
+            <h2>InBody<br>Tracker</h2>
+        </div>
+
+        <nav class="navigation">
+            <a href="#dashboard" class="active">Дашборд</a>
+            <a href="#history">Замеры</a>
+            <a href="#dashboard">Динамика</a>
+            <a href="#exercises">Упражнения</a>
+            <a href="#nutrition">Питание</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Персональная аналитика тела
+        </div>
+
+    </aside>
+
+    <!-- Основная часть сайта -->
+    <main class="main-content">
+
+        <!-- Заголовок -->
+        <header class="header">
+            <div>
+                <h1>Мой дашборд</h1>
+                <p>Отслеживай состав тела и свой прогресс</p>
+            </div>
+
+            <button id="add-widget" class="primary-button">
+                + Добавить виджет
+            </button>
+        </header>
+
+        <!-- Ввод нового замера -->
+        <section class="measurement-panel">
+            <h2>Новый замер</h2>
+            <p>Введи данные из отчёта InBody</p>
+
+            <form id="measurement-form">
+
+                <label>
+                    Дата
+                    <input type="date" name="date" required>
+                </label>
+
+                <label>
+                    Вес, кг
+                    <input type="number" name="weight"
+                           step="0.1" min="1" placeholder="62.5" required>
+                </label>
+
+                <label>
+                    Жир, %
+                    <input type="number" name="fat"
+                           step="0.1" min="0" max="100"
+                           placeholder="21.3" required>
+                </label>
+
+                <label>
+                    Мышцы, кг
+                    <input type="number" name="muscle"
+                           step="0.1" min="0" placeholder="28.7" required>
+                </label>
+
+                <label>
+                    Вода, л
+                    <input type="number" name="water"
+                           step="0.1" min="0" placeholder="34.2" required>
+                </label>
+
+                <button type="button" id="segment-input">
+                    Сегменты тела
+                </button>
+
+                <button type="submit" class="primary-button">
+                    + Сохранить замер
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Основная сетка виджетов -->
+        <section id="dashboard" class="dashboard-grid">
+
+            <!-- Левая колонка -->
+            <div id="charts-column" class="dashboard-column">
+
+                <article class="widget">
+                    <h2>Вес</h2>
+                    <div class="metric">— кг</div>
+                    <div class="chart-placeholder">
+                        График изменения веса
+                    </div>
+                </article>
+
+                <article class="widget">
+                    <h2>Жировая масса</h2>
+                    <div class="metric">— %</div>
+                    <div class="chart-placeholder">
+                        График изменения жира
+                    </div>
+                </article>
+
+                <article class="widget">
+                    <h2>Мышечная масса</h2>
+                    <div class="metric">— кг</div>
+                    <div class="chart-placeholder">
+                        График изменения мышц
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Центральная колонка -->
+            <div id="body-column" class="dashboard-column">
+
+                <article class="widget body-widget">
+                    <h2>Состав тела по сегментам</h2>
+
+                    <div class="body-switch">
+                        <button>Мышцы</button>
+                        <button>Жир</button>
+                    </div>
+
+                    <div id="body-map">
+                        Здесь будет интерактивная фигура человека
+                    </div>
+
+                    <div class="legend">
+                        <p>● Выше референса</p>
+                        <p>● В пределах референса</p>
+                        <p>● Ниже референса</p>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Правая колонка -->
+            <div id="segments-column" class="dashboard-column">
+
+                <article class="widget">
+                    <h2>Динамика по частям тела</h2>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Сегмент</th>
+                                <th>Масса</th>
+                                <th>Изменение</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Левая рука</td>
+                                <td>—</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>Правая рука</td>
+                                <td>—</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>Туловище</td>
+                                <td>—</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>Левая нога</td>
+                                <td>—</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>Правая нога</td>
+                                <td>—</td>
+                                <td>—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </article>
+
+                <article class="widget">
+                    <h2>Общая динамика</h2>
+                    <p>Добавь замеры для сравнения результатов</p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- История замеров -->
+        <section id="history" class="widget">
+            <h2>История замеров</h2>
+            <p>Пока нет сохранённых замеров</p>
+        </section>
+
+        <!-- Первый API-виджет -->
+        <section id="exercises" class="widget">
+            <h2>Рекомендованные упражнения</h2>
+            <p>Персональный подбор упражнений</p>
+        </section>
+
+        <!-- Второй API-виджет -->
+        <section id="nutrition" class="widget">
+            <h2>Анализ питания</h2>
+            <p>Расчёт калорийности и БЖУ</p>
+        </section>
+
+    </main>
+
+    <script type="module" src="main.js"></script>
+
+</body>
+</html>

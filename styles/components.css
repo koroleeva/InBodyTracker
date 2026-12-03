@@ -1,0 +1,1094 @@
+
+/* Карточки виджетов */
+
+.widget,
+.measurement-panel {
+    background: linear-gradient(
+        145deg, #27273c, #1c1c2d
+    );
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.widget h2,
+.measurement-panel h2 {
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.widget p,
+.measurement-panel p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Кнопки */
+
+button {
+    background: #323148;
+    color: var(--text);
+    border: 1px solid #49465e;
+    border-radius: 10px;
+    padding: 11px 16px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #45405f;
+}
+
+.primary-button {
+    background: linear-gradient(
+        135deg, #a17af5, #6743df
+    );
+    border: 1px solid #a185ef;
+    color: white;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.primary-button:hover {
+    background: linear-gradient(
+        135deg, #b291ff, #805cf0
+    );
+    box-shadow: 0 4px 18px #805cf040;
+}
+
+/* Панель нового замера */
+
+.measurement-panel {
+    margin-bottom: 20px;
+}
+
+.measurement-panel h2 {
+    margin-bottom: 2px;
+}
+
+#measurement-form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+#measurement-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 13px;
+    flex: 1;
+    min-width: 95px;
+}
+
+input,
+select {
+    width: 100%;
+    min-width: 0;
+    background: #303044;
+    border: 1px solid #49485e;
+    color: var(--text);
+    border-radius: 9px;
+    padding: 11px 12px;
+    color-scheme: dark;
+}
+
+input::placeholder {
+    color: #79768e;
+}
+
+input:focus {
+    border-color: var(--accent);
+}
+
+/* Карточки показателей */
+
+.metric {
+    font-size: 34px;
+    font-weight: 650;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+}
+
+.chart-placeholder {
+    height: 100px;
+    border-radius: 8px;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 24px,
+        #ffffff0b 24px,
+        #ffffff0b 25px
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Центральная фигура человека */
+
+.body-widget {
+    display: flex;
+    flex-direction: column;
+}
+
+.body-switch {
+    display: flex;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 10px;
+    background: #191928;
+}
+
+.body-switch button {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+}
+
+.body-switch button:first-child {
+    background: #514071;
+    color: var(--accent-light);
+}
+
+#body-map {
+    flex: 1;
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    padding: 20px;
+    background: radial-gradient(
+        ellipse at center,
+        #9b7af51a,
+        transparent 70%
+    );
+}
+
+/* Цветовые обозначения */
+
+.legend {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.legend p:nth-child(1) {
+    color: #c18af5;
+}
+
+.legend p:nth-child(2) {
+    color: #8c83df;
+}
+
+.legend p:nth-child(3) {
+    color: #e5a15c;
+}
+
+/* Таблицы */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th {
+    color: var(--muted);
+    font-weight: 400;
+    text-align: left;
+    padding: 12px 5px;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 16px 5px;
+    border-bottom: 1px solid #ffffff0b;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #ffffff05;
+}
+
+/* Нижние виджеты */
+
+#history,
+#exercises,
+#nutrition {
+    min-height: 130px;
+}
+
+/* Адаптация */
+
+@media (max-width: 760px) {
+    .widget,
+    .measurement-panel {
+        padding: 16px;
+    }
+
+    #measurement-form label {
+        min-width: 120px;
+    }
+
+    #measurement-form button {
+        flex: 1;
+    }
+}
+
+/* Дополнительное оформление карточек */
+
+.widget,
+.measurement-panel {
+    background: #242437;
+    background: linear-gradient(
+        145deg, #29293e 0%, #1e1e30 100%
+    );
+    border: 1px solid #414057;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Компактные карточки графиков */
+
+#charts-column .widget {
+    min-height: 170px;
+    padding: 18px;
+}
+
+#charts-column .widget h2 {
+    margin-bottom: 6px;
+}
+
+.metric {
+    font-size: 32px;
+    margin-bottom: 6px;
+}
+
+.chart-placeholder {
+    height: 75px;
+}
+
+/* Центральный блок */
+
+#body-map {
+    min-height: 340px;
+    padding: 10px;
+}
+
+/* Таблица сегментов */
+
+td {
+    padding: 12px 5px;
+}
+
+/* Панель замеров */
+
+.measurement-panel {
+    padding: 18px 20px;
+}
+
+#measurement-form {
+    margin-top: 12px;
+    gap: 10px;
+}
+
+/* Нижние блоки */
+
+#history,
+#exercises,
+#nutrition {
+    min-height: 120px;
+}
+
+/* Управление виджетами */
+
+.widget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.widget-header h2 {
+    margin: 0;
+}
+
+.widget-controls {
+    display: flex;
+    gap: 5px;
+}
+
+.widget-controls button {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--muted);
+    background: #ffffff08;
+    border: 1px solid #ffffff12;
+    border-radius: 7px;
+}
+
+.widget-controls button:hover {
+    background: #514071;
+    color: white;
+}
+
+.widget-controls button:last-child:hover {
+    background: #663448;
+    color: #ffb4c2;
+}
+
+.widget-content[hidden] {
+    display: none !important;
+}
+
+/* Рабочие графики */
+
+.metric-change {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.metric-chart {
+    min-height: 85px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.metric-chart svg {
+    display: block;
+    width: 100%;
+    height: 95px;
+}
+
+/* Сообщение о сохранении */
+
+.form-status:not(:empty) {
+    margin-top: 12px;
+}
+
+/* История замеров */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.delete-button {
+    padding: 6px 12px;
+    font-size: 12px;
+    color: #f18b9e;
+    background: #f18b9e12;
+    border-color: #f18b9e30;
+}
+
+.delete-button:hover {
+    background: #f18b9e25;
+}
+
+/* Меню добавления виджетов */
+
+.header {
+    position: relative;
+}
+
+.widget-menu {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 100;
+    width: 250px;
+    padding: 8px;
+    background: #29293e;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px #0005;
+}
+
+.widget-menu button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+}
+
+.widget-menu button:hover {
+    background: #514071;
+}
+
+.widget-menu[hidden] {
+    display: none;
+}
+
+/* Окно ввода сегментов тела */
+
+.segment-dialog {
+    width: 850px;
+    max-width: 92vw;
+    max-height: 90vh;
+    margin: auto;
+    padding: 28px;
+    overflow-y: auto;
+    background: #242437;
+    color: #f4f2ff;
+    border: 1px solid #49465f;
+    border-radius: 20px;
+    box-shadow: 0 20px 80px #0008;
+}
+
+.segment-dialog::backdrop {
+    background: rgba(10, 10, 20, 0.75);
+    backdrop-filter: blur(5px);
+}
+
+.segment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.segment-header h2 {
+    margin: 0;
+    font-size: 23px;
+}
+
+.segment-close {
+    background: #ffffff08;
+    color: #b6b1ce;
+    border: 1px solid #ffffff15;
+    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.segment-description {
+    color: #aaa7bf;
+    font-size: 14px;
+    margin: 16px 0;
+}
+
+.segment-input-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.segment-input-table th {
+    font-size: 12px;
+    font-weight: 500;
+    color: #aaa7bf;
+    text-align: left;
+    padding: 12px 8px;
+}
+
+.segment-input-table td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #ffffff0c;
+}
+
+.segment-input-table td:first-child {
+    min-width: 120px;
+    font-size: 14px;
+}
+
+.segment-input-table input {
+    width: 100%;
+    min-width: 75px;
+    padding: 12px;
+    background: #323244;
+    color: white;
+    border: 1px solid #49465f;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.segment-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.segment-cancel,
+.segment-save {
+    padding: 13px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+}
+
+.segment-cancel {
+    background: #343446;
+    border: 1px solid #49465f;
+}
+
+.segment-save {
+    background: linear-gradient(
+        135deg, #9b7af5, #6444d4
+    );
+    border: 1px solid #9b7af5;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #b294ff;
+    outline-offset: 3px;
+}
+
+/* Виджет упражнений */
+
+#exercises {
+    margin-top: 20px;
+}
+
+.exercise-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.exercise-filters button {
+    padding: 9px 16px;
+    color: #c9c3dc;
+    background: #302b40;
+    border: 1px solid #494158;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.exercise-filters button:hover {
+    background: #403550;
+}
+
+.exercise-filters button.active {
+    background: #50416e;
+    color: #eee4ff;
+    border-color: #b294ff;
+}
+
+.exercise-filters button:focus-visible {
+    outline: 2px solid #b294ff;
+    outline-offset: 3px;
+}
+
+.exercise-results {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.exercise-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    background: #282538;
+    border: 1px solid #3c354e;
+    border-radius: 12px;
+}
+
+.exercise-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    background: #f4f2f8;
+    border-radius: 8px;
+}
+
+.exercise-info {
+    min-width: 0;
+}
+
+.exercise-info h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #e6e0f4;
+}
+
+.exercise-info p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #aaa3bf;
+}
+
+.exercise-info details {
+    margin-top: 12px;
+}
+
+.exercise-info summary {
+    color: #b294ff;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.exercise-info small {
+    color: #aaa3bf;
+    font-size: 11px;
+}
+
+.exercise-status {
+    grid-column: 1 / -1;
+    padding: 20px;
+    text-align: center;
+    color: #aaa3bf;
+}
+
+.api-source {
+    font-size: 11px;
+    color: #a39ab9;
+    text-decoration: none;
+}
+
+.api-source:hover {
+    color: #b294ff;
+}
+/* Компактное оформление упражнений */
+
+.exercise-results {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.exercise-card {
+    padding: 12px;
+    gap: 10px;
+}
+
+.exercise-card img {
+    height: 140px;
+}
+
+.exercise-info h3 {
+    font-size: 14px;
+}
+
+.exercise-info p {
+    font-size: 12px;
+}
+
+@media (max-width: 1200px) {
+    .exercise-results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .exercise-results {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Дополнительное оформление виджета упражнений */
+
+.exercise-media {
+    position: relative;
+    height: 140px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #302b40;
+}
+
+.exercise-card .exercise-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.exercise-placeholder {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 12px;
+    color: #aaa2bb;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.exercise-placeholder[hidden],
+.exercise-more[hidden] {
+    display: none;
+}
+
+.exercise-more {
+    display: block;
+    margin: 16px auto;
+    padding: 10px 24px;
+    border: 1px solid #7864a3;
+    border-radius: 8px;
+    background: #403451;
+    color: #eee8ff;
+    cursor: pointer;
+    font: inherit;
+}
+
+.exercise-more:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+.exercise-more:focus-visible {
+    outline: 2px solid #b294ff;
+    outline-offset: 3px;
+}
+
+.exercise-sources {
+    font-size: 12px;
+    color: #aaa2bb;
+}
+
+.exercise-status:empty {
+    display: none;
+}
+
+
+/* Персональные рекомендации */
+
+.exercise-recommendation {
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    border: 1px solid #51436b;
+    border-left: 3px solid #b294ff;
+    border-radius: 12px;
+    background: linear-gradient(
+        135deg,
+        #332b46,
+        #292638
+    );
+}
+
+.exercise-recommendation h3 {
+    margin: 0 0 10px;
+    color: #c5afff;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.exercise-recommendation p {
+    margin: 6px 0;
+    line-height: 1.6;
+    color: #e1daef;
+}
+
+.exercise-recommendation .recommendation-detail {
+    color: #b9adce;
+    font-size: 13px;
+}
+
+.exercise-recommendation small {
+    display: block;
+    margin-top: 12px;
+    color: #9690a8;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* Виджет рекомендаций по питанию */
+
+#nutrition {
+    margin-top: 20px;
+}
+
+.nutrition-intro {
+    color: #aaa3bf;
+    line-height: 1.6;
+}
+
+.nutrition-measurements {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.nutrition-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    background: #302b40;
+    border: 1px solid #494158;
+    border-radius: 12px;
+}
+
+.nutrition-metric span {
+    color: #aaa3bf;
+    font-size: 13px;
+}
+
+.nutrition-metric strong {
+    color: #d4c2ff;
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.nutrition-profile {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.nutrition-profile label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #c9c3dc;
+    font-size: 13px;
+}
+
+.nutrition-profile input,
+.nutrition-profile select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    color: #e6e0f4;
+    background: #302b40;
+    border: 1px solid #494158;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.nutrition-goals {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    border: 0;
+    padding: 0;
+    margin: 24px 0;
+    min-width: 0;
+}
+
+.nutrition-goals legend {
+    color: #c9c3dc;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.nutrition-goals label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 16px;
+    min-width: 0;
+    box-sizing: border-box;
+    background: #302b40;
+    border: 1px solid #494158;
+    border-radius: 8px;
+    color: #c9c3dc;
+    cursor: pointer;
+    text-align: center;
+}
+
+.nutrition-goals label:has(input:checked) {
+    background: #50416e;
+    border-color: #b294ff;
+    color: #eee4ff;
+}
+
+.nutrition-goals input {
+    accent-color: #b294ff;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.nutrition-calculate {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 28px;
+    border: 1px solid #b294ff;
+    border-radius: 9px;
+    background: #50416e;
+    color: #eee4ff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.nutrition-calculate:hover {
+    background: #655287;
+}
+
+.nutrition-form :focus-visible {
+    outline: 2px solid #b294ff;
+    outline-offset: 3px;
+}
+
+.nutrition-status {
+    text-align: center;
+    color: #c9c3dc;
+    padding: 10px;
+}
+
+.nutrition-status:empty {
+    display: none;
+}
+
+.nutrition-result-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 24px 0;
+}
+
+.nutrition-chart {
+    display: grid;
+    place-items: center;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.nutrition-chart-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 174px;
+    height: 174px;
+    background: #282538;
+    border-radius: 50%;
+}
+
+.nutrition-chart-center strong {
+    color: #eee4ff;
+    font-size: 36px;
+}
+
+.nutrition-chart-center span {
+    color: #aaa3bf;
+    font-size: 13px;
+}
+
+.nutrition-macros {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+    min-width: 200px;
+    max-width: 380px;
+}
+
+.nutrition-macro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: #302b40;
+    border-radius: 9px;
+    border-left: 3px solid currentColor;
+}
+
+.nutrition-macro span {
+    color: #e6e0f4;
+}
+
+.nutrition-macro strong {
+    font-size: 21px;
+}
+
+.nutrition-macro.protein {
+    color: #b294ff;
+}
+
+.nutrition-macro.fats {
+    color: #ed94c5;
+}
+
+.nutrition-macro.carbs {
+    color: #89aaff;
+}
+
+.nutrition-energy {
+    color: #aaa3bf;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.nutrition-advice {
+    padding: 18px 20px;
+    margin: 18px 0;
+    background: #332b46;
+    border: 1px solid #51436b;
+    border-left: 3px solid #b294ff;
+    border-radius: 12px;
+}
+
+.nutrition-advice h3 {
+    margin: 0 0 10px;
+    color: #c5afff;
+    font-size: 15px;
+}
+
+.nutrition-advice p {
+    color: #e1daef;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.nutrition-note,
+.nutrition-privacy {
+    font-size: 12px;
+    color: #aaa3bf;
+    line-height: 1.6;
+}
+
+@media (max-width: 1000px) {
+    .nutrition-profile {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .nutrition-profile,
+    .nutrition-measurements {
+        grid-template-columns: 1fr;
+    }
+
+    .nutrition-goals {
+        grid-template-columns: 1fr;
+    }
+
+    .nutrition-result-layout {
+        gap: 20px;
+    }
+}
